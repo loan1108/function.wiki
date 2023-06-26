@@ -524,3 +524,156 @@
 </body>
 
 </html>
+
+// Bài 7
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h2>Add New Product</h2>
+    <div id="newArea">
+        <input type="text" id="new_product" placeholder="New Product">
+        <button type="button" onclick="addProduct()">Add</button>
+    </div>
+    <h2 onclick=" displayProduct()">Display All Product</h2>
+    <div id="product-area">
+        <p id="product-name">Product Name <span id="totalProduct">0 product</span></p>
+        <table id="productList"></table>
+    </div>
+    <script>
+        const products = [];
+        function addProduct() {
+            let product = document.getElementById("new_product").value;
+            products.push(product);
+            console.log(products)
+            return products
+        }
+        function displayProduct() {
+            let product;
+            let str = "";
+            let result = document.getElementById("productList");
+            for (let i = 0; i < products.length; i++) {
+                //let index = i;
+                str += "<tr>";
+                str += `<td class="name">${products[i]}</td> 
+                        <td><button class="edit-btn" type ="button" onclick = "editProduct(${i})">Edit</button></td>
+                        <td><button type ="button" onclick="deleteProduct(${i})">Delete</button></td>`;
+                str += "</tr>";
+
+            }
+            let total = products.length;
+            if (total == 0 || total == 1) {
+                document.getElementById("totalProduct").innerHTML = `${total} product`;
+            } else {
+                document.getElementById("totalProduct").innerHTML = `${total} products`;
+            }
+
+            result.innerHTML = str;
+        }
+        function deleteProduct(index) {
+            console.log(index)
+            products.splice(index, 1);
+            console.log(products)
+            displayProduct();
+
+        }
+        function editProduct(index) {
+            let newName = prompt("Input the new product name");
+            products[index] = newName;
+            displayProduct();
+        }
+
+    </script>
+</body>
+
+</html>
+
+style sheet 
+* {
+    padding: 0;
+    margin: 0;
+    border-radius: 5px;
+}
+
+body {
+    margin: 30px;
+}
+
+h2,
+div,
+table {
+    margin-top: 20px;
+}
+
+#newArea {
+    padding: 10px 20px;
+    background-color: #f0f0f5;
+    width: 350px;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    align-items: center;
+}
+
+#new_product {
+    display: inline-block;
+    height: 40px;
+    width: 250px;
+    border: solid 1px gainsboro;
+
+}
+
+button {
+    display: inline-block;
+    height: 40px;
+    width: 70px;
+    background-color: #4CAF50;
+    outline: none;
+    border: none;
+    color: white;
+}
+
+#product-area {
+    width: 650px;
+    
+}
+
+#product-name {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+span {
+    color: red;
+}
+
+table {
+    padding: 10px;
+    width: 100%;
+}
+
+table tr{
+    padding: 20px;
+}
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.name {
+    width: 300px;
+
+}
+
+.edit-btn {
+    margin-right: 75px;
+}
+
